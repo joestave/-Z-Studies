@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إتمام الدفع - Z Studies</title>
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #f7f7f7 0%, #eef2ff 100%);
+      direction: rtl;
+      min-height: 100vh;
+    }
+    header {
+      background: #4a3aff;
+      color: #fff;
+      padding: 15px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(74, 58, 255, 0.2);
+    }
+    nav a {
+      color: #fff;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: opacity 0.3s;
+    }
+    nav a:hover {
+      opacity: 0.8;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .payment-methods {
+      flex: 1;
+      min-width: 300px;
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    .order-summary {
+      flex: 1;
+      min-width: 300px;
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #4a3aff;
+      font-size: 1.8rem;
+    }
+    h3 {
+      color: #555;
+      margin: 20px 0 15px 0;
+      font-size: 1.3rem;
+    }
+    .payment-option {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      margin-bottom: 15px;
+      border: 2px solid #eee;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .payment-option:hover {
+      border-color: #4a3aff;
+      background: #f8f9ff;
+    }
+    .payment-option.selected {
+      border-color: #4a3aff;
+      background: #f0f2ff;
+    }
+    .payment-icon {
+      width: 50px;
+      height: 50px;
+      margin-left: 15px;
+      background: #f0f0f0;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #4a3aff;
+    }
+    .payment-details {
+      flex: 1;
+    }
+    .payment-title {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 5px;
+      font-size: 1.1rem;
+    }
+    .payment-desc {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    .radio-circle {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #ccc;
+      border-radius: 50%;
+      position: relative;
+    }
+    .payment-option.selected .radio-circle {
+      border-color: #4a3aff;
+    }
+    .payment-option.selected .radio-circle::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: #4a3aff;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: bold;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+      box-sizing: border-box;
+    }
+    .form-group input:focus {
+      border-color: #4a3aff;
+      outline: none;
+    }
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .order-item:last-child {
+      border-bottom: none;
+    }
+    .order-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 0;
+      margin-top: 20px;
+      border-top: 2px solid #4a3aff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #333;
+    }
+    .btn-pay {
+      background: linear-gradient(135deg, #ff6600, #ff8533);
+      color: #fff;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      width: 100%;
+      margin-top: 20px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+    }
+    .btn-pay:hover {
+      background: linear-gradient(135deg, #cc5200, #e67300);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 102, 0, 0.4);
+    }
+    .btn-pay:active {
+      transform: translateY(0);
+    }
+    .secure-notice {
+      text-align: center;
+      color: #28a745;
+      font-weight: bold;
+      margin-top: 20px;
+      padding: 10px;
+      background: #e8f5e9;
+      border-radius: 8px;
+      border: 1px solid #c3e6cb;
+    }
+    .payment-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+    .instapay-logo {
+      background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+      color: white;
+    }
+    .vodafone-logo {
+      background: linear-gradient(135deg, #e60000, #ff3333);
+      color: white;
+    }
+    .orange-logo {
+      background: linear-gradient(135deg, #ff6600, #ff8533);
+      color: white;
+    }
+    .visa-logo {
+      background: linear-gradient(135deg, #1a1f71, #f7b600);
+      color: white;
+    }
+    .wallet-logo {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      color: white;
+    }
+    footer {
+      background: #333;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+      font-size: 14px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: #4a3aff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Z Studies</h1>
+    <nav>
+      <a href="index.html 1.html">الرئيسية</a>
+      <a href="html 2.html">الكورسات</a>
+      <a href="html 3.html">تسجيل الدخول</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- قسم وسائل الدفع -->
+    <div class="payment-methods">
+      <h2>اختر طريقة الدفع</h2>
+      
+      <h3>محافظ رقمية</h3>
+      
+      <!-- InstaPay -->
+      <div class="payment-option selected" onclick="selectPayment('instapay')">
+        <div class="payment-icon instapay-logo">IP</div>
+        <div class="payment-details">
+          <div class="payment-title">InstaPay</div>
+          <div class="payment-desc">تحويل فوري عبر الإنترنت</div>
+        </div>
+        <div class="radio-circle"></div>
+      </div>
+      
+      <!-- Vodafone Cash -->
+      <div class="payment-option" onclick="selectPayment('vodafone')">
+        <div class="payment-icon vodafone-logo">VC</div>
+        <div class="payment-details">
+          <div class="payment-title">Vodafone Cash</div>
+          <div class="payment-desc">ادفع من محفظة فودافون كاش</div>
+        </div>
+        <div class="radio-circle"></div>
+      </div>
+      
+      <!-- Orange Cash -->
+      <div class="payment-option" onclick="selectPayment('orange')">
+        <div class="payment-icon orange-logo">OC</div>
+        <div class="payment-details">
+          <div class="payment-title">Orange Cash</div>
+          <div class="payment-desc">ادفع من محفظة أورانج كاش</div>
+        </div>
+        <div class="radio-circle"></div>
+      </div>
+      
+      <h3>بطاقات الدفع</h3>
+      
+      <!-- بطاقة فيزا -->
+      <div class="payment-option" onclick="selectPayment('visa')">
+        <div class="payment-icon visa-logo">VISA</div>
+        <div class="payment-details">
+          <div class="payment-title">بطاقة Visa / MasterCard</div>
+          <div class="payment-desc">مدفوعات آمنة عبر البطاقات</div>
+        </div>
+        <div class="radio-circle"></div>
+      </div>
+      
+      <!-- محفظة إلكترونية -->
+      <div class="payment-option" onclick="selectPayment('wallet')">
+        <div class="payment-icon wallet-logo">$$</div>
+        <div class="payment-details">
+          <div class="payment-title">محفظة Z Studies</div>
+          <div class="payment-desc">استخدم رصيدك في المنصة</div>
+        </div>
+        <div class="radio-circle"></div>
+      </div>
+      
+      <!-- تفاصيل الدفع -->
+      <div id="payment-details">
+        <h3>تفاصيل الدفع</h3>
+        
+        <!-- InstaPay Details -->
+        <div id="instapay-details" class="payment-form">
+          <div class="form-group">
+            <label for="instapay-number">رقم الهاتف المسجل في InstaPay</label>
+            <input type="tel" id="instapay-number" placeholder="مثال: 01012345678">
+          </div>
+          <div class="form-group">
+            <label for="instapay-bank">البنك</label>
+            <input type="text" id="instapay-bank" placeholder="مثال: البنك الأهلي المصري">
+          </div>
+        </div>
+        
+        <!-- Vodafone Cash Details -->
+        <div id="vodafone-details" class="payment-form" style="display:none;">
+          <div class="form-group">
+            <label for="vodafone-number">رقم فودافون كاش</label>
+            <input type="tel" id="vodafone-number" placeholder="مثال: 01012345678">
+          </div>
+          <div class="form-group">
+            <label for="vodafone-pin">رقم PIN (اختياري)</label>
+            <input type="password" id="vodafone-pin" placeholder="أدخل PIN إذا طلب">
+          </div>
+        </div>
+        
+        <!-- Orange Cash Details -->
+        <div id="orange-details" class="payment-form" style="display:none;">
+          <div class="form-group">
+            <label for="orange-number">رقم أورانج كاش</label>
+            <input type="tel" id="orange-number" placeholder="مثال: 01212345678">
+          </div>
+          <div class="form-group">
+            <label for="orange-otp">كود OTP (سيصلك على هاتفك)</label>
+            <input type="text" id="orange-otp" placeholder="أدخل الكود المرسل">
+          </div>
+        </div>
+        
+        <!-- Visa/MasterCard Details -->
+        <div id="visa-details" class="payment-form" style="display:none;">
+          <div class="form-group">
+            <label for="card-number">رقم البطاقة</label>
+            <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+          </div>
+          <div class="form-group">
+            <div style="display: flex; gap: 15px;">
+              <div style="flex: 1;">
+                <label for="expiry-date">تاريخ الانتهاء</label>
+                <input type="text" id="expiry-date" placeholder="MM/YY">
+              </div>
+              <div style="flex: 1;">
+                <label for="cvv">CVV</label>
+                <input type="password" id="cvv" placeholder="123" maxlength="3">
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="card-name">اسم صاحب البطاقة</label>
+            <input type="text" id="card-name" placeholder="كما هو مكتوب على البطاقة">
+          </div>
+        </div>
+        
+        <!-- Wallet Details -->
+        <div id="wallet-details" class="payment-form" style="display:none;">
+          <div class="secure-notice">
+            <p>💰 الرصيد الحالي في محفظتك: <strong>750 ج.م</strong></p>
+          </div>
+          <div class="form-group">
+            <label for="wallet-pin">أدخل PIN المحفظة</label>
+            <input type="password" id="wallet-pin" placeholder="أدخل PIN المكون من 4 أرقام">
+          </div>
+        </div>
+      </div>
+      
+      <button class="btn-pay" onclick="processPayment()">إتمام عملية الدفع</button>
+      
+      <div class="secure-notice">
+        🔒 جميع عمليات الدفع آمنة ومشفرة. نحن لا نخزن بياناتك البنكية.
+      </div>
+    </div>
+    
+    <!-- ملخص الطلب -->
+    <div class="order-summary">
+      <h2>ملخص الطلب</h2>
+      
+      <div class="order-item">
+        <span>كورس الرياضيات المتقدمة</span>
+        <span>500 ج.م</span>
+      </div>
+      <div class="order-item">
+        <span>كورس الكيمياء العضوية</span>
+        <span>450 ج.م</span>
+      </div>
+      <div class="order-item">
+        <span>ضريبة القيمة المضافة (14%)</span>
+        <span>133 ج.م</span>
+      </div>
+      <div class="order-item">
+        <span>خصم خاص (10%)</span>
+        <span style="color: #28a745;">-95 ج.م</span>
+      </div>
+      
+      <div class="order-total">
+        <span>الإجمالي</span>
+        <span>988 ج.م</span>
+      </div>
+      
+      <h3>تفاصيل المشترك</h3>
+      <div class="order-item">
+        <span>الاسم:</span>
+        <span>أحمد محمد</span>
+      </div>
+      <div class="order-item">
+        <span>البريد الإلكتروني:</span>
+        <span>ahmed@example.com</span>
+      </div>
+      <div class="order-item">
+        <span>رقم الهاتف:</span>
+        <span>01012345678</span>
+      </div>
+      <div class="order-item">
+        <span>تاريخ التسجيل:</span>
+        <span>15 مارس 2025</span>
+      </div>
+      
+      <div style="margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+        <h3 style="color: #4a3aff; margin-top: 0;">مزايا الاشتراك:</h3>
+        <ul style="color: #555; padding-right: 20px;">
+          <li>وصول كامل لمدة 6 أشهر</li>
+          <li>تحميل المواد التعليمية</li>
+          <li>حلقات نقاش مع المدرسين</li>
+          <li>شهادة إتمام معتمدة</li>
+          <li>دعم فني 24/7</li>
+        </ul>
+      </div>
+      
+      <a href="courses.html" class="back-link">← العودة لتعديل الكورسات</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Z Studies - جميع الحقوق محفوظة<br>
+    الدفع الآمن لطلاب الثانوية العامة
+  </footer>
+
+  <script>
+    let selectedPayment = 'instapay';
+    
+    function selectPayment(method) {
+      selectedPayment = method;
+      
+      // تحديد العنصر المختار
+      document.querySelectorAll('.payment-option').forEach(option => {
+        option.classList.remove('selected');
+      });
+      event.currentTarget.classList.add('selected');
+      
+      // إظهار تفاصيل الدفع المناسبة
+      document.querySelectorAll('.payment-form').forEach(form => {
+        form.style.display = 'none';
+      });
+      
+      document.getElementById(method + '-details').style.display = 'block';
+    }
+    
+    function processPayment() {
+      const paymentMethods = {
+        'instapay': 'InstaPay',
+        'vodafone': 'Vodafone Cash',
+        'orange': 'Orange Cash',
+        'visa': 'بطاقة Visa/MasterCard',
+        'wallet': 'محفظة Z Studies'
+      };
+      
+      // رسالة نجاح الدفع
+      const successMessage = `
+        ✅ تم إتمام عملية الدفع بنجاح!
+        
+        طريقة الدفع: ${paymentMethods[selectedPayment]}
+        المبلغ: 988 ج.م
+        رقم المرجع: ${Math.random().toString(36).substr(2, 9).toUpperCase()}
+        
+        تم إرسال فاتورة الدفع لبريدك الإلكتروني.
+        يمكنك الآن البدء في مشاهدة الكورسات.
+      `;
+      
+      alert(successMessage);
+      
+      // إعادة التوجيه لصفحة الكورسات
+      setTimeout(() => {
+        window.location.href = "courses.html";
+      }, 2000);
+    }
+    
+    // تفعيل InstaPay كخيار افتراضي
+    window.onload = function() {
+      selectPayment('instapay');
+    };
+  </script>
+</body>
+// في نهاية script صفحة payment.html، أضف هذا الكود:
+window.onload = function() {
+  // جلب بيانات الكورس المختار من localStorage
+  const selectedCourse = localStorage.getItem('selectedCourse');
+  const selectedPrice = localStorage.getItem('selectedPrice');
+  
+  if (selectedCourse && selectedPrice) {
+    // تحديث ملخص الطلب تلقائياً
+    document.querySelector('.order-item:first-child span:first-child').textContent = selectedCourse;
+    document.querySelector('.order-item:first-child span:last-child').textContent = selectedPrice + ' ج.م';
+    
+    // حساب الإجمالي (يمكنك تعديل الحسابات حسب احتياجك)
+    const price = parseInt(selectedPrice);
+    const tax = Math.round(price * 0.14);
+    const discount = Math.round(price * 0.10);
+    const total = price + tax - discount;
+    
+    // تحديث القيم في صفحة الدفع
+    document.querySelector('.order-item:nth-child(3) span:last-child').textContent = tax + ' ج.م';
+    document.querySelector('.order-item:nth-child(4) span:last-child').textContent = '-' + discount + ' ج.م';
+    document.querySelector('.order-total span:last-child').textContent = total + ' ج.م';
+  }
+  
+  selectPayment('instapay');
+};
+</html>

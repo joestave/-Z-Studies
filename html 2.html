@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الكورسات - Z Studies</title>
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      background: #f7f7f7;
+      direction: rtl;
+    }
+    header {
+      background: #4a3aff;
+      color: #fff;
+      padding: 15px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    h1.page-title {
+      text-align: center;
+      color: #333;
+      margin-bottom: 40px;
+      font-size: 2.5rem;
+    }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+    .course-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .course-card:hover {
+      transform: translateY(-10px);
+    }
+    .teacher-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 4px solid #4a3aff;
+    }
+    .course-content {
+      padding: 20px;
+    }
+    .course-content h3 {
+      margin: 0 0 10px 0;
+      color: #333;
+      font-size: 1.5rem;
+    }
+    .teacher-name {
+      color: #ff6600;
+      font-weight: bold;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .course-desc {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    .course-price {
+      color: #4a3aff;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    .btn-enroll {
+      background: #ff6600;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      width: 100%;
+      transition: all 0.3s;
+    }
+    .btn-enroll:hover {
+      background: #cc5200;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(255, 102, 0, 0.3);
+    }
+    .teachers-section {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      margin-top: 50px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .teachers-section h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+    .teachers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .teacher-card {
+      text-align: center;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+    .teacher-card:hover {
+      background: #eef2ff;
+    }
+    .teacher-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #4a3aff;
+      margin-bottom: 15px;
+    }
+    .teacher-card h4 {
+      margin: 10px 0 5px 0;
+      color: #333;
+    }
+    .teacher-subject {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .teacher-exp {
+      color: #ff6600;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+    footer {
+      background: #333;
+      color: #fff;
+      text-align: center;
+      padding: 25px;
+      margin-top: 60px;
+      font-size: 15px;
+    }
+    .filter-buttons {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 2px solid #4a3aff;
+      color: #4a3aff;
+      padding: 8px 20px;
+      margin: 0 5px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #4a3aff;
+      color: #fff;
+    }
+    /* نافذة تأكيد التسجيل */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+    }
+    .modal-content {
+      background: #fff;
+      margin: 10% auto;
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: modalAppear 0.3s;
+    }
+    @keyframes modalAppear {
+      from {opacity: 0; transform: translateY(-50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .modal h3 {
+      color: #4a3aff;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+    .modal p {
+      color: #555;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+    .btn-confirm {
+      background: #28a745;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      flex: 1;
+    }
+    .btn-cancel {
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      flex: 1;
+    }
+    .btn-confirm:hover {
+      background: #218838;
+    }
+    .btn-cancel:hover {
+      background: #c82333;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Z Studies</h1>
+    <nav>
+      <a href="index.html 1.html">الرئيسية</a>
+      <a href="html 2.html">الكورسات</a>
+      <a href="html 3.html">تسجيل الدخول</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1 class="page-title">كورساتنا التعليمية</h1>
+    
+    <div class="filter-buttons">
+      <button class="filter-btn active" onclick="filterCourses('all')">الكل</button>
+      <button class="filter-btn" onclick="filterCourses('math')">الرياضيات</button>
+      <button class="filter-btn" onclick="filterCourses('science')">العلوم</button>
+      <button class="filter-btn" onclick="filterCourses('arabic')">اللغة العربية</button>
+      <button class="filter-btn" onclick="filterCourses('english')">اللغة الإنجليزية</button>
+    </div>
+    
+    <div class="courses-grid">
+      <!-- كورس 1 -->
+      <div class="course-card" data-category="math">
+        <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="مدرس رياضيات" class="teacher-img">
+        <div class="course-content">
+          <h3>الرياضيات المتقدمة</h3>
+          <span class="teacher-name">أ. أحمد محمد</span>
+          <p class="course-desc">كورس متكامل يشمل الجبر، الهندسة، التفاضل والتكامل، مناسب لطلاب الثانوية العامة.</p>
+          <div class="course-price">500 ج.م / الشهر</div>
+          <button class="btn-enroll" onclick="showEnrollModal('الرياضيات المتقدمة', 500)">سجل الآن</button>
+        </div>
+      </div>
+      
+      <!-- كورس 2 -->
+      <div class="course-card" data-category="science">
+        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="مدرس علوم" class="teacher-img">
+        <div class="course-content">
+          <h3>الكيمياء العضوية</h3>
+          <span class="teacher-name">د. سارة محمود</span>
+          <p class="course-desc">شرح مبسط للكيمياء العضوية مع تجارب عملية وتطبيقات حياتية.</p>
+          <div class="course-price">450 ج.م / الشهر</div>
+          <button class="btn-enroll" onclick="showEnrollModal('الكيمياء العضوية', 450)">سجل الآن</button>
+        </div>
+      </div>
+      
+      <!-- كورس 3 -->
+      <div class="course-card" data-category="arabic">
+        <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="مدرس لغة عربية" class="teacher-img">
+        <div class="course-content">
+          <h3>النحو والصرف</h3>
+          <span class="teacher-name">أ. خالد عبد الرحمن</span>
+          <p class="course-desc">إتقان قواعد اللغة العربية من خلال شرح تفصيلي مع تمارين تطبيقية.</p>
+          <div class="course-price">400 ج.م / الشهر</div>
+          <button class="btn-enroll" onclick="showEnrollModal('النحو والصرف', 400)">سجل الآن</button>
+        </div>
+      </div>
+      
+      <!-- كورس 4 -->
+      <div class="course-card" data-category="english">
+        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="مدرس لغة إنجليزية" class="teacher-img">
+        <div class="course-content">
+          <h3>الإنجليزية الشاملة</h3>
+          <span class="teacher-name">م. جون سميث</span>
+          <p class="course-desc">تطوير المهارات اللغوية الأربع: الاستماع، التحدث، القراءة، الكتابة.</p>
+          <div class="course-price">550 ج.م / الشهر</div>
+          <button class="btn-enroll" onclick="showEnrollModal('الإنجليزية الشاملة', 550)">سجل الآن</button>
+        </div>
+      </div>
+      
+      <!-- كورس 5 -->
+      <div class="course-card" data-category="math">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="مدرس رياضيات" class="teacher-img">
+        <div class="course-content">
+          <h3>الإحصاء والاحتمالات</h3>
+          <span class="teacher-name">أ. محمد سعيد</span>
+          <p class="course-desc">كورس عملي في الإحصاء مع تطبيقات على برامج التحليل الإحصائي.</p>
+          <div class="course-price">480 ج.م / الشهر</div>
+          <button class="btn-enroll" onclick="showEnrollModal('الإحصاء والاحتمالات', 480)">سجل الآن</button>
+        </div>
+      </div>
+      
+      <!-- كورس 6 -->
+      <div class="course-card" data-category="science">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="مدرس فيزياء" class="teacher-img">
+        <div class="course-content">
+          <h3>الفيزياء الحديثة</h3>
+          <span class="teacher-name">د. ليلى حسن</span>
+          <p class="course-desc">شرح مفاهيم الفيزياء الحديثة والنسبية وميكانيكا الكم.</p>
+          <div class="course-price">520 ج.م / الشهر</div>
+          <button class="btn-enroll" onclick="showEnrollModal('الفيزياء الحديثة', 520)">سجل الآن</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="teachers-section">
+      <h2>مدرسونا المتميزون</h2>
+      <div class="teachers-grid">
+        <!-- مدرس 1 -->
+        <div class="teacher-card">
+          <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="أ. أحمد محمد" class="teacher-avatar">
+          <h4>أ. أحمد محمد</h4>
+          <div class="teacher-subject">مدرس رياضيات</div>
+          <div class="teacher-exp">خبرة 10 سنوات</div>
+          <p>مدرس معتمد، حاصل على ماجستير في الرياضيات التطبيقية.</p>
+        </div>
+        
+        <!-- مدرس 2 -->
+        <div class="teacher-card">
+          <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="د. سارة محمود" class="teacher-avatar">
+          <h4>د. سارة محمود</h4>
+          <div class="teacher-subject">مدرسة كيمياء</div>
+          <div class="teacher-exp">خبرة 8 سنوات</div>
+          <p>دكتورة في الكيمياء العضوية، حاصلة على جائزة التميز في التدريس.</p>
+        </div>
+        
+        <!-- مدرس 3 -->
+        <div class="teacher-card">
+          <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="أ. خالد عبد الرحمن" class="teacher-avatar">
+          <h4>أ. خالد عبد الرحمن</h4>
+          <div class="teacher-subject">مدرس لغة عربية</div>
+          <div class="teacher-exp">خبرة 15 سنة</div>
+          <p>متخصص في النحو والصرف، مؤلف لعدة كتب تعليمية.</p>
+        </div>
+        
+        <!-- مدرس 4 -->
+        <div class="teacher-card">
+          <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="م. جون سميث" class="teacher-avatar">
+          <h4>م. جون سميث</h4>
+          <div class="teacher-subject">مدرس لغة إنجليزية</div>
+          <div class="teacher-exp">خبرة 12 سنة</div>
+          <p>ناطق أصلي للغة الإنجليزية، معتمد من جامعة كامبريدج.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Z Studies - جميع الحقوق محفوظة<br>
+    منصة التعليم الأولى لطلاب الثانوية العامة
+  </footer>
+
+  <!-- نافذة تأكيد التسجيل -->
+  <div id="enrollModal" class="modal">
+    <div class="modal-content">
+      <h3>تأكيد التسجيل في الكورس</h3>
+      <p id="modalCourseName"></p>
+      <p id="modalCoursePrice"></p>
+      <p>سيتم توجيهك لصفحة الدفع لإتمام عملية الشراء.</p>
+      <div class="modal-buttons">
+        <button class="btn-confirm" onclick="confirmEnrollment()">متابعة للدفع</button>
+        <button class="btn-cancel" onclick="closeModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedCourse = null;
+    let selectedPrice = 0;
+    
+    function showEnrollModal(courseName, price) {
+      selectedCourse = courseName;
+      selectedPrice = price;
+      
+      document.getElementById('modalCourseName').textContent = `الكورس: ${courseName}`;
+      document.getElementById('modalCoursePrice').textContent = `السعر: ${price} ج.م / الشهر`;
+      
+      document.getElementById('enrollModal').style.display = 'block';
+    }
+    
+    function closeModal() {
+      document.getElementById('enrollModal').style.display = 'none';
+      selectedCourse = null;
+      selectedPrice = 0;
+    }
+    
+    function confirmEnrollment() {
+      // تخزين بيانات الكورس المختار في localStorage
+      localStorage.setItem('selectedCourse', selectedCourse);
+      localStorage.setItem('selectedPrice', selectedPrice);
+      localStorage.setItem('enrollmentDate', new Date().toLocaleDateString('ar-EG'));
+      
+      // إغلاق النافذة
+      closeModal();
+      
+      // توجيه لصفحة الدفع
+      window.location.href = "cash.html";
+    }
+    
+    // إغلاق النافذة عند النقر خارجها
+    window.onclick = function(event) {
+      const modal = document.getElementById('enrollModal');
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+    
+    // دالة تصفية الكورسات (بقيت كما هي)
+    function filterCourses(category) {
+      const courses = document.querySelectorAll('.course-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+      
+      buttons.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.includes(getArabicCategory(category))) {
+          btn.classList.add('active');
+        }
+      });
+      
+      courses.forEach(course => {
+        if (category === 'all' || course.dataset.category === category) {
+          course.style.display = 'block';
+        } else {
+          course.style.display = 'none';
+        }
+      });
+    }
+    
+    function getArabicCategory(category) {
+      const categories = {
+        'all': 'الكل',
+        'math': 'الرياضيات',
+        'science': 'العلوم',
+        'arabic': 'اللغة العربية',
+        'english': 'اللغة الإنجليزية'
+      };
+      return categories[category] || category;
+      
+    }
+    
+  </script>
+</body>
+</html>

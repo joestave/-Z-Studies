@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Z Studies - الرئيسية</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background: #f7f7f7;
+      direction: rtl;
+    }
+    header {
+      background: #4a3aff;
+      color: #fff;
+      padding: 15px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(74, 58, 255, 0.2);
+    }
+    nav a {
+      color: #fff;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: opacity 0.3s;
+    }
+    nav a:hover {
+      opacity: 0.8;
+    }
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #4a3aff, #6f5bff, #8a7aff);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+      background-size: cover;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      position: relative;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin: 20px auto 40px;
+      max-width: 800px;
+      line-height: 1.8;
+      position: relative;
+      opacity: 0.95;
+    }
+    .btn {
+      background: #ff6600;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+    .btn:hover {
+      background: #cc5200;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 102, 0, 0.4);
+    }
+    
+    /* قسم الإحصائيات */
+    .stats {
+      padding: 80px 20px;
+      background: #fff;
+    }
+    .stats-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+    .stat-box {
+      padding: 40px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f8f9ff, #eef2ff);
+      box-shadow: 0 10px 30px rgba(74, 58, 255, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, rgba(74, 58, 255, 0.1), rgba(106, 90, 255, 0.05));
+      border-radius: 0 0 0 100%;
+    }
+    .stat-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(74, 58, 255, 0.2);
+    }
+    .counter {
+      font-size: 4rem;
+      font-weight: bold;
+      color: #4a3aff;
+      margin: 20px 0;
+      display: block;
+      line-height: 1;
+    }
+    .stat-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: inline-block;
+      background: linear-gradient(135deg, #4a3aff, #6f5bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-title {
+      font-size: 1.5rem;
+      color: #333;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    .stat-desc {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    
+    /* قسم المميزات */
+    .features {
+      padding: 80px 20px;
+      background: #f8f9ff;
+    }
+    .features-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    .feature-card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(74, 58, 255, 0.15);
+    }
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #4a3aff, #6f5bff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      color: white;
+      font-size: 2rem;
+    }
+    .feature-card h3 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+    .feature-card p {
+      color: #666;
+      line-height: 1.7;
+    }
+    
+    footer {
+      background: #333;
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 60px;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    /* تأثيرات للعدادات */
+    @keyframes countUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .counting {
+      animation: countUp 0.8s ease-out forwards;
+    }
+    
+    /* زر التحميل */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 10px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Z Studies</h1>
+    <nav>
+      <a href="index.html 1.html">الرئيسية</a>
+      <a href="html 2.html">الكورسات</a>
+      <a href="html 3.html">تسجيل الدخول</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>مرحبًا بك في Z Studies</h1>
+    <p>أول منصة تعليمية لطلاب الثانوية العامة بكل سهولة، نقدم لك تجربة تعليمية فريدة مع أفضل المدرسين وأحدث الوسائل التعليمية</p>
+    <a href="html 2.html" class="btn">اكتشف كورساتنا الآن</a>
+  </section>
+
+  <!-- قسم الإحصائيات -->
+  <section class="stats">
+    <div class="stats-container">
+      <div class="stat-box">
+        <div class="stat-icon">👨‍🎓</div>
+        <span class="counter" data-target="1250">0</span>
+        <h3 class="stat-title">طالب مسجل</h3>
+        <p class="stat-desc">انضموا إلينا من مختلف محافظات مصر</p>
+      </div>
+      
+      <div class="stat-box">
+        <div class="stat-icon">📚</div>
+        <span class="counter" data-target="24">0</span>
+        <h3 class="stat-title">كورس تعليمي</h3>
+        <p class="stat-desc">يشمل جميع مواد الثانوية العامة</p>
+      </div>
+      
+      <div class="stat-box">
+        <div class="stat-icon">👨‍🏫</div>
+        <span class="counter" data-target="15">0</span>
+        <h3 class="stat-title">مدرس محترف</h3>
+        <p class="stat-desc">مع خبرة تزيد عن 10 سنوات في التدريس</p>
+      </div>
+      
+      <div class="stat-box">
+        <div class="stat-icon">🎯</div>
+        <span class="counter" data-target="98">0</span>
+        <h3 class="stat-title">% نسبة النجاح</h3>
+        <p class="stat-desc">من طلابنا حصلوا على درجات ممتازة</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المميزات -->
+  <section class="features">
+    <div class="features-container">
+      <div class="feature-card">
+        <div class="feature-icon">🎓</div>
+        <h3>تعليم متكامل</h3>
+        <p>نقدم محتوى تعليميًا شاملاً لجميع مواد الثانوية العامة مع شرح مفصل وأمثلة تطبيقية</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">⏱️</div>
+        <h3>مرونة في الوقت</h3>
+        <p>ادرس في أي وقت ومن أي مكان، مع إمكانية مراجعة الدروس عدة مرات</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>دعم مباشر</h3>
+        <p>تفاعل مباشر مع المدرسين عبر الجروبات والدروس الحية والإجابات على الاستفسارات</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <h2>Z Studies</h2>
+      <p>منصة التعليم الأولى لطلاب الثانوية العامة في مصر</p>
+      <p>© 2025 جميع الحقوق محفوظة</p>
+      <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+        📧 contact@zstudies.com | 📞 01203794595
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // دالة العد التصاعدي
+    function animateCounter(element) {
+      const target = parseInt(element.getAttribute('data-target'));
+      const duration = 2000; // 2 ثانية
+      const step = target / (duration / 16); // 60 fps
+      let current = 0;
+      
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          element.textContent = target.toLocaleString('ar-EG');
+          element.classList.add('counting');
+          clearInterval(timer);
+        } else {
+          element.textContent = Math.floor(current).toLocaleString('ar-EG');
+        }
+      }, 16);
+    }
+
+    // تشغيل العدادات عندما تظهر في الشاشة
+    function startCounters() {
+      const counters = document.querySelectorAll('.counter');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.5 // عندما يكون 50% من العنصر مرئي
+      });
+
+      counters.forEach(counter => {
+        observer.observe(counter);
+      });
+    }
+
+    // تشغيل العدادات عند تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', () => {
+      // تأثير تحميل بسيط
+      const heroBtn = document.querySelector('.hero .btn');
+      const originalText = heroBtn.textContent;
+      heroBtn.innerHTML = '<span class="loading"></span>' + originalText;
+      
+      setTimeout(() => {
+        heroBtn.innerHTML = originalText;
+        startCounters();
+      }, 1000);
+    });
+
+    // تحديث العدادات كل فترة (اختياري)
+    function updateCounters() {
+      // يمكنك إضافة API هنا لسحب الأرقام الحقيقية
+      const countersData = {
+        1250: 1300, // زيادة عدد الطلاب
+        24: 26,     // زيادة عدد الكورسات
+        15: 16,     // زيادة عدد المدرسين
+        98: 99      // زيادة نسبة النجاح
+      };
+      
+      document.querySelectorAll('.counter').forEach(counter => {
+        const currentTarget = parseInt(counter.getAttribute('data-target'));
+        const newTarget = countersData[currentTarget] || currentTarget;
+        counter.setAttribute('data-target', newTarget);
+      });
+    }
+
+    // تحديث كل 30 ثانية (اختياري)
+    // setInterval(updateCounters, 30000);
+  </script>
+</body>
+</html>

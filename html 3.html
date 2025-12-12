@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول - Z Studies</title>
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      background: #f7f7f7;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: #4a3aff;
+      color: #fff;
+      padding: 15px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .login-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+    .login-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      width: 400px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    input {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    button {
+      margin-top: 15px;
+      background: #ff6600;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #cc5200;
+    }
+    .register-link {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    footer {
+      background: #eee;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Z Studies</h1>
+    <nav>
+      <a href="index.html 1.html">الرئيسية</a>
+      <a href="html 2.html">الكورسات</a>
+      <a href="html 3.html">تسجيل الدخول</a>
+      <a href="cash.html">سحل الان</a>
+    </nav>
+  </header>
+
+  <div class="login-container">
+    <div class="login-box">
+      <h2>تسجيل الدخول</h2>
+      <form onsubmit="loginUser(event)">
+        <input type="email" id="login-email" placeholder="البريد الإلكتروني" required>
+        <input type="password" id="login-password" placeholder="كلمة المرور" required>
+        <button type="submit">تسجيل الدخول</button>
+      </form>
+      <div class="register-link">
+        <p>ليس لديك حساب؟ <a href="#" onclick="showRegister()">سجل الآن</a></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Z Studies - جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    function loginUser(event) {
+      event.preventDefault();
+      const email = document.getElementById("login-email").value;
+      const password = document.getElementById("login-password").value;
+
+      if (email && password) {
+        alert("تم تسجيل الدخول بنجاح!");
+        // إعادة التوجيه للصفحة الرئيسية
+        window.location.href = "index.html";
+      } else {
+        alert("يرجى ملء جميع الحقول.");
+      }
+    }
+
+    function showRegister() {
+      alert("سيتم توجيهك لصفحة التسجيل قريبًا.");
+      // يمكنك إضافة رابط للتسجيل هنا
+      // window.location.href = "register.html";
+    }
+  </script>
+</body>
+</html>
